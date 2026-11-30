@@ -3,9 +3,14 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from tempfile import gettempdir
 
 BASE_DIR = Path(__file__).resolve().parents[2]
-CACHE_DIR = BASE_DIR / "data" / "cache"
+CACHE_DIR = (
+    Path(gettempdir()) / "dca-compass-cache"
+    if os.getenv("VERCEL") == "1"
+    else BASE_DIR / "data" / "cache"
+)
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
 API_PREFIX = "/api/v1"
